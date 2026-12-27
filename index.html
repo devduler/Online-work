@@ -29,15 +29,8 @@
       justify-content: center;
     }
 
-    .container {
-      width: 100%;
-      max-width: 440px;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
+    .container { width: 100%; max-width: 440px; }
+    .header { text-align: center; margin-bottom: 22px; }
 
     .badge {
       display: inline-block;
@@ -48,7 +41,6 @@
       color: var(--gold);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       margin-bottom: 10px;
     }
 
@@ -61,11 +53,7 @@
       margin-bottom: 6px;
     }
 
-    .header p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .header p { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
     .card {
       background: var(--card);
@@ -100,20 +88,20 @@
       flex-shrink: 0;
     }
 
-    .card p {
-      font-size: 14px;
-      color: #e4e4ea;
-      line-height: 1.65;
+    .card p { font-size: 14px; color: #e4e4ea; line-height: 1.65; }
+
+    .video-wrapper {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #000;
     }
 
-    .bonus-box {
-      background: linear-gradient(135deg, rgba(245, 208, 97, 0.12), rgba(197, 155, 39, 0.04));
-      border: 1px solid rgba(245, 208, 97, 0.45);
-    }
-
-    .highlight {
-      color: var(--gold);
-      font-weight: 700;
+    .video-wrapper video {
+      width: 100%;
+      max-height: 420px;
+      display: block;
     }
 
     .btn {
@@ -131,7 +119,7 @@
       border: none;
       cursor: pointer;
       margin-top: 14px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -148,60 +136,7 @@
       border: 1.5px solid var(--gold);
     }
 
-    .id-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #0c0c10;
-      border: 1px dashed var(--gold-dark);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 12px;
-    }
-
-    .id-text {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--gold);
-    }
-
-    .copy-btn {
-      background: rgba(245, 208, 97, 0.15);
-      color: var(--gold);
-      border: 1px solid var(--gold-dark);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--gold);
-      color: #0a0a0d;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-      transition: transform 0.25s ease;
-      z-index: 100;
-    }
-
-    .toast.show { transform: translateX(-50%) translateY(0); }
-
-    .footer {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -212,42 +147,43 @@
       <p>በ3 ቀላል ደረጃዎች አፑን አውርደው አብረውን መስራት ይጀምሩ</p>
     </div>
 
-    <!-- Step 1 -->
+    <!-- Step 1: App Download (Auto-synced from Google Sheet A2) -->
     <div class="card">
       <div class="step-title">
         <div class="step-num">1</div>
         <span>አፑን ያውርዱና ይመዝገቡ</span>
       </div>
       <p>ከታች ያለውን ወርቃማ ቁልፍ በመንካት DesParty አፑን በቀጥታ ያውርዱና አካውንት ይክፈቱ።</p>
-      <a class="btn btn-gold" href="https://web2.desdes.top/download?userCode=398841749&type=1&page=1" target="_blank">
+      <a class="btn btn-gold" id="appLinkBtn" href="https://web2.desdes.net/download?userCode=131702964&type=1&page=1" target="_blank">
         📥 DesParty አፑን አውርድ
       </a>
     </div>
 
-    <!-- Step 2 -->
-    <div class="card bonus-box">
+    <!-- Step 2: Embedded Video -->
+    <div class="card">
       <div class="step-title">
         <div class="step-num">2</div>
-        <span>🔴 ማሳሰቢያ (የአዲስ ተመዝጋቢ ቦነስ)</span>
+        <span>🎥 የአፑ አከፋፈት ቪዲዮ</span>
       </div>
-      <p>
-        አፑን አዲስ ስትከፍቱ <span class="highlight">«Slot»</span> የሚል ይመጣላችኋል። እሱን ነክታችሁ
-        <span class="highlight">«Spin»</span> ስታደርጉት <span class="highlight">50,000 ቦነስ</span> እና
-        <span class="highlight">120 ኮይን</span> በነጻ ይሰጣችኋል!
-      </p>
+      <p>አፑን እንዴት እንደሚከፍቱ እና እንደሚመዘገቡ እዚሁ ላይ Play ነክተው ይመልከቱ፦</p>
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata">
+          <source src="video.mp4" type="video/mp4">
+          ስልክዎ ቪዲዮውን ማጫወት አልቻለም።
+        </video>
+      </div>
     </div>
 
-    <!-- Step 3 -->
+    <!-- Step 3: Room Share Link (Auto-synced from Google Sheet B2) -->
     <div class="card">
       <div class="step-title">
         <div class="step-num">3</div>
         <span>ወደ ሩማችን ይግቡ</span>
       </div>
-      <p>አፑን ካወረዳችሁ በኋላ ከታች ያለውን ቁጥር Copy አድርገው ሰርች (Search) በማድረግ ወደ እኛ ይምጡ፦</p>
-      <div class="id-box">
-        <span class="id-text" id="roomId">131702964</span>
-        <button class="copy-btn" onclick="copyID()">📋 ኮፒ አድርግ</button>
-      </div>
+      <p>አፑን ካወረዱ በኋላ እኛን ለማግኘት ከታች ያለውን ቁልፍ ሲነኩት ቀጥታ ወደ ሩማችን ያመጣዎታል፦</p>
+      <a class="btn btn-gold" id="roomLinkBtn" href="https://web2.desdes.net/roomShare?anchorId=131702964" target="_blank">
+        🎙️ ካወረዱ በኋላ እኛን ለማግኘት (ሩም ግባ)
+      </a>
     </div>
 
     <!-- Contact -->
@@ -258,22 +194,42 @@
     <div class="footer">DesParty Online Work • 2026</div>
   </div>
 
-  <div class="toast" id="toast">✅ ID 131702964 ተገልብጧል!</div>
-
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
     }
 
-    function copyID() {
-      const id = document.getElementById('roomId').innerText;
-      navigator.clipboard.writeText(id).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      });
+    const SHEET_URL = "https://docs.google.com/spreadsheets/d/1qnZaQVw-bMvpFC5twp0cdsopeWHp3U2Rjg7bwGwxHB8/gviz/tq?tqx=out:json&headers=1&sheet=Sheet1&t=" + Date.now();
+
+    function extractUrl(text) {
+      if (!text) return null;
+      const match = String(text).match(/https?:\/\/[^\s"]+/);
+      return match ? match[0] : null;
     }
+
+    fetch(SHEET_URL, { cache: "no-store" })
+      .then(res => res.text())
+      .then(text => {
+        const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+        const row = json.table && json.table.rows && json.table.rows[0];
+        if (!row || !row.c) return;
+
+        // A2: App Download Link
+        const rawApp = row.c[0] && row.c[0].v ? String(row.c[0].v).trim() : "";
+        const appUrl = extractUrl(rawApp);
+        if (appUrl) {
+          document.getElementById('appLinkBtn').href = appUrl;
+        }
+
+        // B2: Room ID or Full Room Share Link
+        const rawRoom = row.c[1] && row.c[1].v ? String(row.c[1].v).trim() : "";
+        if (rawRoom) {
+          const roomUrl = extractUrl(rawRoom) || ("https://web2.desdes.net/roomShare?anchorId=" + rawRoom);
+          document.getElementById('roomLinkBtn').href = roomUrl;
+        }
+      })
+      .catch(err => console.log("Sheet sync error:", err));
   </script>
 </body>
 </html>
